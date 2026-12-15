@@ -1,0 +1,32 @@
+name: notes-app
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: notes
+      POSTGRES_PASSWORD: notes # база доступна только внутри сети Docker
+    volumes:
+      - data:/var/lib/postgresql/data
+      - ./db:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: pg_isready -h 127.0.0.1 -U notes
+      interval: 2s
+      retries: 30
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://notes:notes@db/notes
+    ports:
+      - 127.0.0.1:3000:3000
+    healthcheck:
+      test: wget -qO /dev/null http://127.0.0.1:3000/api/notes
+      interval: 2s
+      retries: 30
+
+volumes:
+  data:

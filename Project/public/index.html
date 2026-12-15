@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Заметки</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+
+<div class="app-container">
+    <aside class="sidebar">
+        <button id="sidebar-toggle" class="sidebar-icon" title="Скрыть или показать список">☰</button>
+        <button id="add-note" class="sidebar-icon add-btn" title="Новая заметка">+</button>
+    </aside>
+
+    <section class="note-list">
+        <input id="search" class="search" type="search" placeholder="Поиск по заметкам" aria-label="Поиск по заметкам">
+        <div id="notes"></div>
+    </section>
+
+    <form id="editor" class="editor">
+        <input name="title" class="main-title" placeholder="Заголовок" aria-label="Заголовок" required pattern=".*\S.*">
+        <textarea name="description" class="main-text" placeholder="Текст заметки" aria-label="Текст заметки"></textarea>
+        <div class="actions">
+            <button id="save-note">Сохранить</button>
+            <button id="delete-note" type="button">Удалить</button>
+        </div>
+    </form>
+</div>
+
+<template id="note-template">
+    <div class="note-item">
+        <div class="note-date">
+            <span class="date-num"></span>
+            <span class="date-day"></span>
+        </div>
+        <div class="note-content">
+            <div class="note-title"></div>
+            <div class="note-snippet"></div>
+        </div>
+    </div>
+</template>
+
+</body>
+</html>
