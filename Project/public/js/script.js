@@ -3,7 +3,7 @@ const search = $('#search');
 const noteList = $('#notes');
 const editor = $('#editor');
 const { title, description } = editor.elements;
-const saveButton = $('#save-note'); // активна, только если есть несохранённые изменения
+const saveButton = $('#save-note'); 
 const deleteButton = $('#delete-note');
 let activeId;
 
@@ -17,7 +17,7 @@ async function loadNotes() {
     const query = search.value;
     const response = await api(`/api/notes?search=${encodeURIComponent(query.trim())}`);
     const notes = await response.json();
-    if (query === search.value) renderNotes(notes); // пропускаем устаревший ответ
+    if (query === search.value) renderNotes(notes); 
 }
 
 function renderNotes(notes) {
@@ -74,7 +74,7 @@ function newNote() {
 
 async function saveNote(event) {
     event.preventDefault();
-    saveButton.disabled = true; // защита от двойного нажатия
+    saveButton.disabled = true; 
     const response = await api(`/api/notes/${activeId ?? ''}`, {
         method: activeId ? 'PUT' : 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -83,7 +83,7 @@ async function saveNote(event) {
         saveButton.disabled = false;
         throw error;
     });
-    if (!activeId) search.value = ''; // чтобы новая заметка была видна в списке
+    if (!activeId) search.value = ''; 
     openNote(await response.json());
     await loadNotes();
 }

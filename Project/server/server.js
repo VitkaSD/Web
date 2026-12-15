@@ -2,7 +2,7 @@ import express from 'express';
 import pg from 'pg';
 
 const db = new pg.Pool({ connectionString: process.env.DATABASE_URL });
-db.on('error', console.error); // обрыв связи с базой не должен ронять сервер
+db.on('error', console.error); 
 
 const app = express();
 app.use(express.static('../public'), express.json());

@@ -5,7 +5,7 @@ services:
     image: postgres:17-alpine
     environment:
       POSTGRES_USER: notes
-      POSTGRES_PASSWORD: notes # база доступна только внутри сети Docker
+      POSTGRES_PASSWORD: notes 
     volumes:
       - data:/var/lib/postgresql/data
       - ./db:/docker-entrypoint-initdb.d:ro

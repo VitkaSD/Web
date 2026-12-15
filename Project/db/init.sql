@@ -1,4 +1,3 @@
--- Выполняется один раз, при создании новой базы
 CREATE TABLE notes (
     id SERIAL PRIMARY KEY,
     title TEXT NOT NULL,
