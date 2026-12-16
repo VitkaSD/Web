@@ -1,10 +1,9 @@
-const $ = (selector, root = document) => root.querySelector(selector);
-const search = $('#search');
-const noteList = $('#notes');
-const editor = $('#editor');
+const search = document.querySelector('#search');
+const noteList = document.querySelector('#notes');
+const editor = document.querySelector('#editor');
 const { title, description } = editor.elements;
-const saveButton = $('#save-note'); 
-const deleteButton = $('#delete-note');
+const saveButton = document.querySelector('#save-note');
+const deleteButton = document.querySelector('#delete-note');
 let activeId;
 
 async function api(url, options) {
@@ -17,7 +16,7 @@ async function loadNotes() {
     const query = search.value;
     const response = await api(`/api/notes?search=${encodeURIComponent(query.trim())}`);
     const notes = await response.json();
-    if (query === search.value) renderNotes(notes); 
+    if (query === search.value) renderNotes(notes);
 }
 
 function renderNotes(notes) {
@@ -36,12 +35,12 @@ function renderNotes(notes) {
             noteList.append(header);
         }
 
-        const item = $('#note-template').content.firstElementChild.cloneNode(true);
+        const item = document.querySelector('#note-template').content.firstElementChild.cloneNode(true);
         item.dataset.id = note.id;
-        $('.date-num', item).textContent = date.getDate();
-        $('.date-day', item).textContent = date.toLocaleDateString('ru', { weekday: 'short' });
-        $('.note-title', item).textContent = note.title;
-        $('.note-snippet', item).textContent = note.description;
+        item.querySelector('.date-num').textContent = date.getDate();
+        item.querySelector('.date-day').textContent = date.toLocaleDateString('ru', { weekday: 'short' });
+        item.querySelector('.note-title').textContent = note.title;
+        item.querySelector('.note-snippet').textContent = note.description;
         item.onclick = () => canLeave() && openNote(note);
         noteList.append(item);
     });
@@ -74,7 +73,7 @@ function newNote() {
 
 async function saveNote(event) {
     event.preventDefault();
-    saveButton.disabled = true; 
+    saveButton.disabled = true;
     const response = await api(`/api/notes/${activeId ?? ''}`, {
         method: activeId ? 'PUT' : 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -83,7 +82,7 @@ async function saveNote(event) {
         saveButton.disabled = false;
         throw error;
     });
-    if (!activeId) search.value = ''; 
+    if (!activeId) search.value = '';
     openNote(await response.json());
     await loadNotes();
 }
@@ -104,8 +103,8 @@ function debounce(fn, delay) {
 }
 
 window.addEventListener('unhandledrejection', event => alert(`Ошибка: ${event.reason.message}`));
-$('#sidebar-toggle').onclick = () => $('.note-list').classList.toggle('collapsed');
-$('#add-note').onclick = newNote;
+document.querySelector('#sidebar-toggle').onclick = () => document.querySelector('.note-list').classList.toggle('collapsed');
+document.querySelector('#add-note').onclick = newNote;
 editor.oninput = () => saveButton.disabled = false;
 editor.onsubmit = saveNote;
 deleteButton.onclick = deleteNote;
