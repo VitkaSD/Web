@@ -7,7 +7,6 @@ services:
       POSTGRES_USER: notes
       POSTGRES_PASSWORD: notes 
     volumes:
-      - data:/var/lib/postgresql/data
       - ./db:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: pg_isready -h 127.0.0.1 -U notes
@@ -27,6 +26,3 @@ services:
       test: wget -qO /dev/null http://127.0.0.1:3000/api/notes
       interval: 2s
       retries: 30
-
-volumes:
-  data:
